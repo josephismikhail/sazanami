@@ -4,8 +4,15 @@ import androidx.room.Room
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
 import io.github.rsgarrido.sazanami.data.ListeningNativeTrackResolver
+import io.github.rsgarrido.sazanami.data.PlaybackQueueEntryDraft
+import io.github.rsgarrido.sazanami.data.PlaybackQueueRepository
 import io.github.rsgarrido.sazanami.data.SongReference
 import io.github.rsgarrido.sazanami.data.local.AppDatabase
+import io.github.rsgarrido.sazanami.player.ListeningMediaItemEvidence
+import io.github.rsgarrido.sazanami.player.LivePlaybackQueueItem
+import io.github.rsgarrido.sazanami.player.RoomPlaybackQueueTrackAccess
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.async
 import kotlinx.coroutines.runBlocking
 import org.junit.After
 import org.junit.Assert.assertEquals
@@ -52,6 +59,47 @@ class ListeningNativeTrackResolverTest {
         assertNotEquals(first.trackIdentityId, second.trackIdentityId)
         assertNotEquals(first.localTrackBindingId, second.localTrackBindingId)
         assertEquals(2, database.listeningTrackIdentityDao().getAll().size)
+    }
+
+    @Test
+    fun librarySizeQueueRetainsOccurrenceOrderAndFirstEvidenceAcrossLookupChunks() = runBlocking {
+        val existing = resolver.resolveOrCreate("local:3", reference(3L).copy(displayName = "original.flac"))
+        val access = RoomPlaybackQueueTrackAccess(database, { emptyList() }, resolver)
+        fun item(entryId: String, key: Int, displayName: String) = LivePlaybackQueueItem(
+            entryId,
+            ListeningMediaItemEvidence(entryId, "local:$key", reference(key.toLong()).copy(displayName = displayName))
+        )
+        val items = (1..1_050).map { item("entry-$it", it, "$it.flac") } +
+            item("second-occurrence", 1, "later-name.flac")
+        val identified = access.identify(items)
+        assertEquals(items, identified.map { it.liveItem })
+        assertEquals(identified.first().trackIdentityId, identified.last().trackIdentityId)
+        assertEquals(identified.first().localTrackBindingId, identified.last().localTrackBindingId)
+        assertEquals(existing.trackIdentityId, identified[2].trackIdentityId)
+        assertEquals("1.flac", database.localTrackBindingDao().getByReferenceKey("local:1")!!.displayName)
+        assertEquals("original.flac", database.localTrackBindingDao().getByReferenceKey("local:3")!!.displayName)
+        assertEquals(1_050, database.listeningTrackIdentityDao().getAll().size)
+        assertEquals(identified, access.identify(items))
+        val drafts = identified.mapIndexed { index, item ->
+            PlaybackQueueEntryDraft(item.trackIdentityId, item.localTrackBindingId, index, index, item.liveItem.entryId)
+        }
+        val queues = PlaybackQueueRepository(database)
+        val queue = queues.createQueue("Across chunks", drafts)
+        assertEquals(items.map { it.entryId }, queue.entries.map { it.entryId })
+        val bad = drafts.last().copy(entryId = "bad", baseOrder = 0, playbackOrder = 0, localTrackBindingId = drafts[1].localTrackBindingId)
+        val failure = runCatching { queues.createQueue("Invalid owner", listOf(bad)) }.exceptionOrNull()
+        assertEquals("Local binding ${bad.localTrackBindingId} does not belong to track identity ${bad.trackIdentityId}", failure?.message)
+    }
+
+    @Test
+    fun overlappingBatchAndIndividualResolutionReuseTheSameRows() = runBlocking {
+        val references = (1..510).associate { "local:$it" to reference(it.toLong()) }
+        val batch = async(Dispatchers.IO) { resolver.resolveOrCreateAll(references) }
+        val sameBatch = async(Dispatchers.IO) { resolver.resolveOrCreateAll(references.toList().reversed().toMap()) }
+        val single = async(Dispatchers.IO) { resolver.resolveOrCreate("local:8", reference(8L)) }
+        assertEquals(batch.await(), sameBatch.await())
+        assertEquals(batch.await().getValue("local:8"), single.await())
+        assertEquals(references.size, database.listeningTrackIdentityDao().getAll().size)
     }
 
     @Test

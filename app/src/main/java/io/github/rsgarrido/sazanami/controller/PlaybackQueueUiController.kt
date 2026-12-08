@@ -744,17 +744,21 @@ internal fun buildState(
     }
     val active = loadedQueues.firstOrNull { loaded -> loaded.queue.queueId == activeQueueId }
     val activeCurrentEntryId = active?.queue?.currentEntryId
-    val activeEntries = scopedLiveActiveQueue?.let { liveQueue ->
+    val activeEntries = if (active != null && active === selected) {
+        selectedEntries
+    } else if (scopedLiveActiveQueue != null) {
         buildLiveActiveQueueEntries(
             persistedEntries = active?.entries.orEmpty(),
-            liveSongs = liveQueue.songs,
-            liveEntryIds = liveQueue.entryIds,
-            liveCurrentEntryId = liveQueue.currentEntryId
+            liveSongs = scopedLiveActiveQueue.songs,
+            liveEntryIds = scopedLiveActiveQueue.entryIds,
+            liveCurrentEntryId = scopedLiveActiveQueue.currentEntryId
         )
-    } ?: buildPersistedActiveQueueEntries(
-        persistedEntries = active?.entries.orEmpty(),
-        currentEntryId = activeCurrentEntryId
-    )
+    } else {
+        buildPersistedActiveQueueEntries(
+            persistedEntries = active?.entries.orEmpty(),
+            currentEntryId = activeCurrentEntryId
+        )
+    }
     return previous.copy(
         isLoading = false,
         queues = cards,
@@ -795,17 +799,14 @@ internal fun buildLiveActiveQueueEntries(
         }
     }
 
-    val unmatchedPersistedEntries = persistedEntries.toMutableList()
+    val entryIdsByTrack = mutableMapOf<String, ArrayDeque<String>>()
+    for (item in persistedEntries) {
+        val key = item.song?.membershipKey() ?: continue
+        entryIdsByTrack.getOrPut(key) { ArrayDeque() }.addLast(item.entry.entryId)
+    }
     return liveSongs.mapIndexed { index, song ->
         val membershipKey = song.membershipKey()
-        val persistedIndex = unmatchedPersistedEntries.indexOfFirst { item ->
-            item.song?.membershipKey() == membershipKey
-        }
-        val entryId = if (persistedIndex >= 0) {
-            unmatchedPersistedEntries.removeAt(persistedIndex).entry.entryId
-        } else {
-            "live:$index:$membershipKey"
-        }
+        val entryId = entryIdsByTrack[membershipKey]?.removeFirstOrNull() ?: "live:$index:$membershipKey"
         PlaybackQueueEntryUiState(
             entryId = entryId,
             song = song,

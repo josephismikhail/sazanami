@@ -19,10 +19,12 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/rsgarrido/sazanami/releases/latest"><strong>Descargar el APK más reciente</strong></a>
+  <a href="https://github.com/josephismikhail/sazanami/releases/tag/v1.4.0-pixel-test.2"><strong>Descargar Sazanami Test para Android arm64</strong></a>
   ·
-  <a href="https://github.com/rsgarrido/sazanami/releases">Todas las versiones</a>
+  <a href="https://github.com/rsgarrido/sazanami/releases">Versiones originales de Sazanami</a>
 </p>
+
+Esta variante de Sazanami 1.4.0 agiliza la indexación de la biblioteca y el guardado y la restauración de colas de reproducción grandes. **Sazanami Test** se instala junto al reproductor original y lee los mismos archivos de audio. Cada aplicación guarda sus propias listas de reproducción y su historial. Para compilar el APK de prueba, ejecuta `./gradlew :app:assemblePixelTest`.
 
 ---
 
@@ -413,7 +415,7 @@ Sazanami se centra intencionalmente en la música local que te pertenece, en lug
 
 Los APK de las versiones estables de Sazanami se distribuyen mediante GitHub Releases.
 
-**[Descargar la versión más reciente](https://github.com/rsgarrido/sazanami/releases/latest)**
+**[Descargar Sazanami Test](https://github.com/josephismikhail/sazanami/releases/tag/v1.4.0-pixel-test.2)** · [Versión estable de Sazanami original](https://github.com/rsgarrido/sazanami/releases/latest)
 
 Sazanami requiere **Android 8.0 (API 26) o posterior**.
 

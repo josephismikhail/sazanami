@@ -93,17 +93,10 @@ internal fun captureCanonicalBaseEntryIds(
         return null
     }
 
-    val unmatchedPlaybackEntries = playbackEntries.toMutableList()
-    val canonicalEntryIds = mutableListOf<String>()
-    canonicalReferenceKeys.forEach { referenceKey ->
-        val matchingIndex = unmatchedPlaybackEntries.indexOfFirst { (_, candidateKey) ->
-            candidateKey == referenceKey
-        }
-        if (matchingIndex < 0) return null
-        canonicalEntryIds += unmatchedPlaybackEntries.removeAt(matchingIndex).first
-    }
-    canonicalEntryIds += unmatchedPlaybackEntries.map { entry -> entry.first }
-    return canonicalEntryIds
+    return queueEntryIdsInTrackOrder(
+        playbackEntries, canonicalReferenceKeys, requireEveryTrack = true,
+        entryId = { it.first }, trackKey = { it.second }
+    )
 }
 
 internal interface PlaybackQueueRuntime {
@@ -471,18 +464,12 @@ internal class PlaybackQueueCoordinator(
                 restoreIntoEmptyRuntime(activeId)
             } else {
                 val persisted = persistence.loadQueue(activeId)
-                val liveEntryIds = live.entries.mapTo(linkedSetOf()) { item -> item.entryId }
                 val persistedBaseIds = persisted?.entries.orEmpty()
                     .sortedBy(PlaybackQueueEntryEntity::baseOrder)
                     .map(PlaybackQueueEntryEntity::entryId)
-                val rememberedBaseIds = buildList {
-                    addAll(persistedBaseIds.filter(liveEntryIds::contains))
-                    addAll(live.baseEntryIds.filter { entryId ->
-                        entryId in liveEntryIds && entryId !in this
-                    })
-                    addAll(liveEntryIds.filterNot { entryId -> entryId in this })
-                }
-                rememberedBaseEntryIds = rememberedBaseIds
+                rememberedBaseEntryIds = orderedLiveEntryIds(
+                    live.entries, persistedBaseIds, live.baseEntryIds, LivePlaybackQueueItem::entryId
+                )
             }
         }
         onActiveQueueChanged(activeQueueId)
@@ -1287,14 +1274,7 @@ internal class PlaybackQueueCoordinator(
         val remembered = rememberedBaseEntryIds
         if (remembered.isEmpty()) return this
 
-        val liveEntryIds = entries.mapTo(linkedSetOf()) { item -> item.entryId }
-        val normalized = buildList {
-            addAll(remembered.filter(liveEntryIds::contains))
-            addAll(baseEntryIds.filter { entryId ->
-                entryId in liveEntryIds && entryId !in this
-            })
-            addAll(liveEntryIds.filterNot { entryId -> entryId in this })
-        }
+        val normalized = orderedLiveEntryIds(entries, remembered, baseEntryIds, LivePlaybackQueueItem::entryId)
         return copy(baseEntryIds = normalized)
     }
 
@@ -1379,39 +1359,33 @@ internal class PlaybackQueueCoordinator(
         existingEntries: List<PlaybackQueueEntryEntity>,
         preferredBaseEntryIds: List<String>
     ): List<PlaybackQueueEntryDraft> {
-        val unusedExisting = existingEntries.toMutableList()
+        val unusedById = existingEntries.associateByTo(hashMapOf(), PlaybackQueueEntryEntity::entryId)
+        val existingByIdentity = HashMap<Long, ArrayDeque<PlaybackQueueEntryEntity>>()
+        for (entry in existingEntries) {
+            existingByIdentity.getOrPut(entry.trackIdentityId) { ArrayDeque() }.addLast(entry)
+        }
         val matchedBaseOrder = linkedMapOf<String, Int>()
 
         liveItems.forEach { live ->
-            val exactIndex = unusedExisting.indexOfFirst { existing ->
-                existing.entryId == live.liveItem.entryId &&
-                    existing.trackIdentityId == live.trackIdentityId
-            }
-            val identityIndex = if (exactIndex >= 0) exactIndex else {
-                unusedExisting.indexOfFirst { existing ->
-                    existing.trackIdentityId == live.trackIdentityId
+            val id = live.liveItem.entryId
+            val exact = unusedById[id]?.takeIf { it.trackIdentityId == live.trackIdentityId }
+            val match = exact ?: existingByIdentity[live.trackIdentityId]?.let { candidates ->
+                while (candidates.isNotEmpty() && candidates.first().entryId !in unusedById) {
+                    candidates.removeFirst()
                 }
+                candidates.removeFirstOrNull()
             }
-            if (identityIndex >= 0) {
-                matchedBaseOrder[live.liveItem.entryId] =
-                    unusedExisting.removeAt(identityIndex).baseOrder
+            if (match != null) {
+                unusedById.remove(match.entryId)
+                matchedBaseOrder[id] = match.baseOrder
             }
         }
 
-        val baseOrderedLiveIds = buildList {
-            addAll(matchedBaseOrder.entries.sortedBy { entry -> entry.value }.map { it.key })
-            addAll(
-                preferredBaseEntryIds.filter { entryId ->
-                    entryId !in matchedBaseOrder &&
-                        liveItems.any { item -> item.liveItem.entryId == entryId }
-                }
-            )
-            addAll(
-                liveItems.map { it.liveItem.entryId }.filterNot { entryId ->
-                    entryId in this
-                }
-            )
-        }
+        val baseOrderedLiveIds = orderedLiveEntryIds(
+            liveItems,
+            matchedBaseOrder.entries.sortedBy { it.value }.map { it.key },
+            preferredBaseEntryIds
+        ) { it.liveItem.entryId }
         val baseOrderById = baseOrderedLiveIds.withIndex().associate { it.value to it.index }
 
         return liveItems.mapIndexed { playbackOrder, item ->
@@ -1425,19 +1399,11 @@ internal class PlaybackQueueCoordinator(
     private fun normalizedBaseEntryIds(
         snapshot: LivePlaybackQueueSnapshot,
         identified: List<IdentifiedLivePlaybackQueueItem>
-    ): List<String> = buildList {
-        val identifiedIds = identified.mapTo(linkedSetOf()) { item -> item.liveItem.entryId }
-        addAll(snapshot.baseEntryIds.filter(identifiedIds::contains))
-        addAll(identifiedIds.filterNot { entryId -> entryId in this })
-    }
+    ): List<String> = orderedLiveEntryIds(identified, snapshot.baseEntryIds) { it.liveItem.entryId }
 
     private fun normalizedLiveBaseEntryIds(
         snapshot: LivePlaybackQueueSnapshot
-    ): List<String> = buildList {
-        val liveIds = snapshot.entries.mapTo(linkedSetOf()) { item -> item.entryId }
-        addAll(snapshot.baseEntryIds.filter(liveIds::contains))
-        addAll(liveIds.filterNot { entryId -> entryId in this })
-    }
+    ): List<String> = orderedLiveEntryIds(snapshot.entries, snapshot.baseEntryIds) { it.entryId }
 
     private fun selectRestoredCurrentEntry(
         target: PlaybackQueueWithEntries,

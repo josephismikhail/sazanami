@@ -1,6 +1,5 @@
 package io.github.rsgarrido.sazanami.data
 
-import java.security.MessageDigest
 import java.util.Locale
 
 data class ArtistIdentity(
@@ -14,9 +13,7 @@ data class ArtistIdentity(
 fun artistIdentity(name: String): ArtistIdentity {
     val normalized = normalizeArtistName(name)
     if (normalized.isEmpty()) return UNKNOWN_ARTIST_IDENTITY
-    val digest = MessageDigest.getInstance("SHA-256")
-        .digest(normalized.toByteArray(Charsets.UTF_8))
-        .joinToString("") { byte -> "%02x".format(byte) }
+    val digest = normalized.identitySha256()
     return ArtistIdentity(
         key = "artist_$digest",
         normalizedName = normalized,
@@ -26,7 +23,7 @@ fun artistIdentity(name: String): ArtistIdentity {
 
 fun normalizeArtistName(name: String): String = name
     .trim()
-    .replace(Regex("\\s+"), " ")
+    .replace(identityWhitespace, " ")
     .lowercase(Locale.ROOT)
 
 val UNKNOWN_ARTIST_IDENTITY = ArtistIdentity(

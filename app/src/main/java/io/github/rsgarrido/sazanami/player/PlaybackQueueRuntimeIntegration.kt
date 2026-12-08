@@ -2,6 +2,7 @@ package io.github.rsgarrido.sazanami.player
 
 import androidx.media3.common.MediaItem
 import androidx.media3.common.Player
+import androidx.room.withTransaction
 import io.github.rsgarrido.sazanami.data.ListeningNativeTrackResolver
 import io.github.rsgarrido.sazanami.data.PlaybackQueueRepository
 import io.github.rsgarrido.sazanami.data.Song
@@ -11,6 +12,8 @@ import io.github.rsgarrido.sazanami.data.local.PersistedQueueRepeatMode
 import io.github.rsgarrido.sazanami.data.local.PlaybackQueueEntryEntity
 import io.github.rsgarrido.sazanami.data.membershipKey
 import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
@@ -24,35 +27,69 @@ internal class RoomPlaybackQueueTrackAccess(
     override suspend fun identify(
         items: List<LivePlaybackQueueItem>
     ): List<IdentifiedLivePlaybackQueueItem> {
-        val identified = mutableListOf<IdentifiedLivePlaybackQueueItem>()
-        for (item in items) {
-            val resolved = nativeTrackResolver.resolveOrCreate(
-                referenceKey = item.evidence.referenceKey,
-                reference = item.evidence.reference
-            )
-            identified += IdentifiedLivePlaybackQueueItem(
+        val references = buildMap {
+            for (item in items) putIfAbsent(item.evidence.referenceKey, item.evidence.reference)
+        }
+        val tracks = nativeTrackResolver.resolveOrCreateAll(references)
+        return items.map { item ->
+            val resolved = tracks.getValue(item.evidence.referenceKey)
+            IdentifiedLivePlaybackQueueItem(
                 liveItem = item,
                 trackIdentityId = resolved.trackIdentityId,
                 localTrackBindingId = resolved.localTrackBindingId
             )
         }
-        return identified
     }
 
     override suspend fun resolve(
         entries: List<PlaybackQueueEntryEntity>
     ): List<ResolvedPlaybackQueueItem> {
         if (entries.isEmpty()) return emptyList()
-        val songsByReferenceKey = catalogSongs()
-            .associateBy(Song::membershipKey)
-        if (songsByReferenceKey.isEmpty()) return emptyList()
+        val catalog = catalogSongs()
+        if (catalog.isEmpty()) return emptyList()
+        return withContext(Dispatchers.Default) {
+            val songsByReferenceKey = catalog.associateBy(Song::membershipKey)
+            if (entries.size < 32) {
+                // A small queue (or a one-entry undo) only needs a few indexed reads.
+                return@withContext entries.mapNotNull { entry ->
+                    val song = bindingsFor(entry).firstNotNullOfOrNull { binding ->
+                        songsByReferenceKey[binding.referenceKey]
+                    }
+                    song?.let { ResolvedPlaybackQueueItem(entry, it) }
+                }
+            }
 
-        return entries.mapNotNull { entry ->
-            val bindings = bindingsFor(entry)
-            val song = bindings.firstNotNullOfOrNull { binding ->
-                songsByReferenceKey[binding.referenceKey]
-            } ?: return@mapNotNull null
-            ResolvedPlaybackQueueItem(entry, song)
+            val (bindings, reconciliations) = database.withTransaction {
+                database.localTrackBindingDao().getAllForBackup() to
+                    database.listeningIdentityReconciliationDao().getAll()
+            }
+            val songsByBindingId = mutableMapOf<Long, Song>()
+            val songsByIdentity = mutableMapOf<Long, Song?>()
+            // The bulk query also orders each identity's bindings by ascending binding ID.
+            for (binding in bindings) {
+                val song = songsByReferenceKey[binding.referenceKey] ?: continue
+                songsByBindingId[binding.id] = song
+                songsByIdentity.putIfAbsent(binding.trackIdentityId, song)
+            }
+            val targets = reconciliations.associate { it.sourceIdentityId to it.targetIdentityId }
+
+            fun resolveIdentity(identityId: Long): Song? {
+                if (songsByIdentity.containsKey(identityId)) return songsByIdentity[identityId]
+                val visited = mutableSetOf<Long>()
+                var current: Long? = identityId
+                while (current != null && !songsByIdentity.containsKey(current) && visited.add(current)) {
+                    current = targets[current]
+                }
+                val song = current?.let(songsByIdentity::get)
+                visited.forEach { songsByIdentity[it] = song }
+                return song
+            }
+
+            entries.mapNotNull { entry ->
+                val song = entry.localTrackBindingId?.let(songsByBindingId::get)
+                    ?: resolveIdentity(entry.trackIdentityId)
+                song?.let { ResolvedPlaybackQueueItem(entry, it) }
+            }
         }
     }
 
@@ -237,17 +274,10 @@ internal class Media3PlaybackQueueRuntime(
             )
         }
         if (entries.isEmpty()) return null
-        val unmatchedEntries = entries.toMutableList()
-        val baseEntryIds = buildList {
-            logicalBaseSongs().forEach { song ->
-                val referenceKey = song.membershipKey()
-                val matchIndex = unmatchedEntries.indexOfFirst { item ->
-                    item.evidence.referenceKey == referenceKey
-                }
-                if (matchIndex >= 0) add(unmatchedEntries.removeAt(matchIndex).entryId)
-            }
-            addAll(unmatchedEntries.map(LivePlaybackQueueItem::entryId))
-        }
+        val baseEntryIds = checkNotNull(queueEntryIdsInTrackOrder(
+            entries, logicalBaseSongs().map { it.membershipKey() }, requireEveryTrack = false,
+            entryId = LivePlaybackQueueItem::entryId, trackKey = { it.evidence.referenceKey }
+        ))
         val currentEntryId = mediaItems.getOrNull(selectedIndex)
             ?.let(evidenceReader)
             ?.itemInstanceId

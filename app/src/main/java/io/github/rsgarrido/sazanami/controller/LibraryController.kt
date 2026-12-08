@@ -83,7 +83,6 @@ import io.github.rsgarrido.sazanami.mediaaccess.LibraryPermissionGate
 import io.github.rsgarrido.sazanami.mediaaccess.InstallationOnboardingStore
 import io.github.rsgarrido.sazanami.mediaaccess.shouldMigrateLegacyOnboardingCompletion
 import io.github.rsgarrido.sazanami.ui.state.LibraryUiState
-import io.github.rsgarrido.sazanami.ui.state.libraryUiState
 import io.github.rsgarrido.sazanami.ui.state.toUiSummary
 import io.github.rsgarrido.sazanami.ui.library.SongRatingFilter
 import kotlinx.coroutines.CoroutineScope
@@ -1371,7 +1370,7 @@ class LibraryController(
         if (folderSelectionChanged) {
             reloadSongsAfterFolderChange()
         } else {
-            reconcileUserSongReferences(songs, songReferenceIndex)
+            reconcileUserSongReferences(songReferenceIndex, visibleSongMembershipKeys)
         }
     }
 
@@ -1834,29 +1833,17 @@ class LibraryController(
         libraryPublishCount += 1
         val publishedSongs = libraryData.songs.toList()
         _uiState.update { current ->
-            libraryUiState(
+            current.copy(
                 songs = publishedSongs,
-                folders = libraryData.libraryFolders,
+                folders = libraryData.libraryFolders.toList(),
                 folderSelectionMode = folderSelection.mode,
                 selectedFolders = folderSelection.customFolders,
                 excludedFolders = folderSelection.excludedFolders,
-                favoriteMembershipKeys = current.favoriteMembershipKeys,
-                artistPictureAssignments = current.artistPictureAssignments,
-                localArtistArtwork = current.localArtistArtwork,
-                playlists = current.playlists,
-                playlistFolders = current.playlistFolders,
-                selectedPlaylistId = current.selectedPlaylistId,
-                selectedPlaylistName = current.selectedPlaylistName,
-                selectedPlaylistSongs = current.selectedPlaylistSongs,
-                isSelectedPlaylistLoading = current.isSelectedPlaylistLoading,
-                recentlyPlayedSongs = current.recentlyPlayedSongs,
-                mostPlayedSongs = current.mostPlayedSongs,
+                initialFolderSelectionCompleted = true,
+                initialFolderDiscoveryCompleted = true,
                 recentlyAddedSongs = recentlyAddedSongs,
-                songRatingFilter = current.songRatingFilter,
-                unresolvedFavoriteCount = current.unresolvedFavoriteCount,
-                unresolvedPlaylistRowCount = current.unresolvedPlaylistRowCount,
-                unresolvedListeningHistoryCount = current.unresolvedListeningHistoryCount,
-                lastRefreshResult = lastLibraryRefreshResult,
+                hasPublishedInitialLibraryState = true,
+                lastRefreshSummary = lastLibraryRefreshResult?.toUiSummary(),
                 isLoading = false,
                 isRefreshing = false,
                 errorMessage = null
@@ -1864,7 +1851,7 @@ class LibraryController(
         }
         PlaybackLibraryBridge.updateSongs(publishedSongs)
         loadPlaylists()
-        reconcileUserSongReferences(publishedSongs, indexedSnapshot.index)
+        reconcileUserSongReferences(indexedSnapshot.index, indexedSnapshot.visibleMembershipKeys)
         automaticHistoryReconciliationJob?.cancel()
         automaticHistoryReconciliationJob = coroutineScope.launch(Dispatchers.IO) {
             try {
@@ -2041,13 +2028,12 @@ class LibraryController(
     }
 
     private fun reconcileUserSongReferences(
-        currentSongs: List<Song>,
-        index: SongReferenceIndex
+        index: SongReferenceIndex,
+        visibleMembershipKeys: Set<String>
     ) {
         val generation = reconciliationCoordinator.nextGeneration()
         reconciliationJob?.cancel()
         val activePlaylistId = selectedPlaylistId
-        val visibleMembershipKeys = currentSongs.mapTo(mutableSetOf()) { it.membershipKey() }
         reconciliationJob = coroutineScope.launch {
             val startedAt = SystemClock.elapsedRealtime()
             val reconciled = reconciliationCoordinator.runLatest(generation) {

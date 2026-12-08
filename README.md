@@ -19,10 +19,12 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/rsgarrido/sazanami/releases/latest"><strong>Download latest APK</strong></a>
+  <a href="https://github.com/josephismikhail/sazanami/releases/tag/v1.4.0-pixel-test.2"><strong>Download Sazanami Test for arm64 Android</strong></a>
   ·
-  <a href="https://github.com/rsgarrido/sazanami/releases">All releases</a>
+  <a href="https://github.com/rsgarrido/sazanami/releases">Original Sazanami releases</a>
 </p>
+
+This fork of Sazanami 1.4.0 speeds up library indexing and saving or restoring large playback queues. **Sazanami Test** installs alongside the original player and reads the same audio files. Each app keeps its own playlists and listening history. To build the test APK from source, run `./gradlew :app:assemblePixelTest`.
 
 ---
 
@@ -413,7 +415,7 @@ Sazanami intentionally focuses on local music ownership rather than turning your
 
 Stable Sazanami APKs are distributed through GitHub Releases.
 
-**[Download the latest release](https://github.com/rsgarrido/sazanami/releases/latest)**
+**[Download Sazanami Test](https://github.com/josephismikhail/sazanami/releases/tag/v1.4.0-pixel-test.2)** · [Original Sazanami stable release](https://github.com/rsgarrido/sazanami/releases/latest)
 
 Sazanami requires **Android 8.0 (API 26) or newer**.
 

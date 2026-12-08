@@ -3,6 +3,7 @@ package io.github.rsgarrido.sazanami.controller
 import android.net.Uri
 import io.github.rsgarrido.sazanami.R
 import io.github.rsgarrido.sazanami.data.Song
+import io.github.rsgarrido.sazanami.data.membershipKey
 import io.github.rsgarrido.sazanami.data.local.PersistedQueueRepeatMode
 import io.github.rsgarrido.sazanami.data.local.PlaybackQueueEntity
 import io.github.rsgarrido.sazanami.data.local.PlaybackQueueEntryEntity
@@ -310,6 +311,30 @@ class PlaybackQueueUiControllerTest {
         assertEquals(listOf("A", "B", "C", "D"), loaded.entries.map { it.entry.entryId })
         assertEquals(4, state.selectedQueue?.entryCount)
         assertEquals(3, state.selectedQueue?.currentPosition)
+    }
+
+    @Test
+    fun fallbackMatchesDuplicateOccurrencesInSavedOrderAndSkipsUnresolvedEntries() {
+        val duplicate = song(1L)
+        val other = song(2L)
+        val persisted = queueWithEntries(
+            "A", "A", "first",
+            listOf("unresolved" to duplicate, "first" to duplicate, "other" to other, "second" to duplicate)
+        ).entries.map { item ->
+            if (item.entry.entryId == "unresolved") item.copy(song = null) else item
+        }
+        val live = listOf(other, duplicate, duplicate, duplicate)
+
+        val entries = buildLiveActiveQueueEntries(
+            persistedEntries = persisted,
+            liveSongs = live,
+            liveEntryIds = listOf("unknown"),
+            liveCurrentEntryId = "unknown"
+        )
+
+        assertEquals(listOf("other", "first", "second", "live:3:${duplicate.membershipKey()}"), entries.map { it.entryId })
+        assertEquals(live, entries.map { it.song })
+        assertEquals(listOf(true, false, false, false), entries.map { it.isCurrent })
     }
 
     @Test

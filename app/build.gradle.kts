@@ -35,6 +35,14 @@ android {
                 "proguard-rules.pro"
             )
         }
+        create("pixelTest") {
+            initWith(getByName("release"))
+            applicationIdSuffix = ".pixeltest"
+            versionNameSuffix = "-pixel-test.2"
+            ndk { abiFilters += "arm64-v8a" }
+            signingConfig = signingConfigs.getByName("debug")
+            matchingFallbacks += listOf("release")
+        }
     }
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_11
