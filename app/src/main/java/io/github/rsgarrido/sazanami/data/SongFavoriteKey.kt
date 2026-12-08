@@ -1,7 +1,5 @@
 package io.github.rsgarrido.sazanami.data
 
-import java.security.MessageDigest
-
 /** Pre-Phase-2 metadata identity retained for database and backup compatibility only. */
 fun Song.stableKey(): String {
     return stableSongKey(
@@ -25,21 +23,11 @@ fun stableSongKey(
         duration.toString()
     ).joinToString("|")
 
-    return rawKey.sha256()
+    return rawKey.identitySha256()
 }
 
 private fun String.normalizedForStableKey(): String {
     return trim()
         .lowercase()
-        .replace(Regex("\\s+"), " ")
-}
-
-private fun String.sha256(): String {
-    val bytes = MessageDigest
-        .getInstance("SHA-256")
-        .digest(toByteArray())
-
-    return bytes.joinToString("") { byte ->
-        "%02x".format(byte)
-    }
+        .replace(identityWhitespace, " ")
 }

@@ -103,7 +103,9 @@ private fun portableMetadataRaw(
 
 internal fun String.identityNormalized(): String = trim()
     .lowercase(Locale.ROOT)
-    .replace(Regex("\\s+"), " ")
+    .replace(identityWhitespace, " ")
+
+internal val identityWhitespace = Regex("\\s+")
 
 internal fun String.identityPathNormalized(): String = replace('\\', '/')
     .trim()
@@ -114,8 +116,8 @@ private fun String.isUnsafeUnknownMetadata(): Boolean {
     return isBlank() || this == "unknown" || startsWith("unknown ") || this == "<unknown>"
 }
 
-private fun String.versionedHash(kind: String, version: Int): String {
-    val digest = MessageDigest.getInstance("SHA-256").digest(toByteArray())
-    val hex = digest.joinToString("") { byte -> "%02x".format(byte) }
-    return "$kind:v$version:$hex"
-}
+internal fun String.identitySha256(): String =
+    MessageDigest.getInstance("SHA-256").digest(toByteArray(Charsets.UTF_8)).toHexString()
+
+private fun String.versionedHash(kind: String, version: Int): String =
+    "$kind:v$version:${identitySha256()}"

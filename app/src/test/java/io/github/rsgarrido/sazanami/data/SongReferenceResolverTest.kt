@@ -11,6 +11,18 @@ import org.mockito.Mockito.mock
 
 class SongReferenceResolverTest {
     @Test
+    fun songAndArtistKeysRemainCompatibleWithSavedLibraries() {
+        val identity = song(id = 1).songIdentity()
+
+        assertEquals("local:v1:e4946aa7ec39586a306f7406819053c53e2a74f3125118d2db2d0210c0f4fdb4", identity.localKey)
+        assertEquals("source:v1:cb6b9daada2f5f9aa6a21d27d9541617c2432c40c6fe097ce332bda6a2f4d04a", identity.sourceKey)
+        assertEquals("file:v1:84626f439277e98ef7c9c293aa2fe7f6afe74e445ee362258775f1d8900a50d1", identity.fileSignatureKey)
+        assertEquals("portable:v1:2b3891e6c885ad4d555789f0b97e69799b22f32671764b0ced80f7620b61e197", identity.portableKey)
+        assertEquals("2b3891e6c885ad4d555789f0b97e69799b22f32671764b0ced80f7620b61e197", identity.legacyKey)
+        assertEquals("artist_70b1e8e06785cae451496104850781f33faf6cc8e0777ecd3a9ccaaefb154b2d", artistIdentity("Artist").key)
+    }
+
+    @Test
     fun exactLocalIdentityWinsBeforeDuplicatePortableMetadata() {
         val first = song(id = 1, uri = "content://media/external/audio/1")
         val second = song(id = 2, uri = "content://media/external/audio/2")

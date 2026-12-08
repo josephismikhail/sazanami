@@ -26,8 +26,8 @@ enum class SongReferenceMatchType {
  * Immutable lookup index for one library snapshot.
  *
  * Candidate lists are retained at every tier so duplicate identities remain explicitly
- * ambiguous. Song identities and deterministic ordering are computed once while the index is
- * built instead of once per persisted row.
+ * ambiguous. Identities are computed during construction. Only ambiguous lookups need to
+ * sort candidates into deterministic order.
  */
 class SongReferenceIndex private constructor(
     private val localCandidates: Map<String, List<Song>>,
@@ -103,11 +103,11 @@ class SongReferenceIndex private constructor(
             }
 
             return SongReferenceIndex(
-                localCandidates = local.freezeCandidates(),
-                sourceCandidates = source.freezeCandidates(),
-                signatureCandidates = signature.freezeCandidates(),
-                portableCandidates = portable.freezeCandidates(),
-                legacyCandidates = legacy.freezeCandidates()
+                localCandidates = local,
+                sourceCandidates = source,
+                signatureCandidates = signature,
+                portableCandidates = portable,
+                legacyCandidates = legacy
             )
         }
     }
@@ -185,9 +185,6 @@ private fun durationsMatch(first: Long, second: Long): Boolean =
 private fun MutableMap<String, MutableList<Song>>.addCandidate(key: String, song: Song) {
     getOrPut(key) { mutableListOf() }.add(song)
 }
-
-private fun Map<String, MutableList<Song>>.freezeCandidates(): Map<String, List<Song>> =
-    mapValues { (_, candidates) -> candidates.sortedWith(songResolutionOrder) }
 
 private val songResolutionOrder = compareBy<Song>(
     { it.volumeName.identityNormalized() },

@@ -94,10 +94,21 @@ interface ListeningIdentityReconciliationDao {
     suspend fun deleteAll()
 }
 
+data class LocalTrackBindingIds(val referenceKey: String, val trackIdentityId: Long, val id: Long)
+
 @Dao
 interface LocalTrackBindingDao {
     @Insert
     suspend fun insert(binding: LocalTrackBindingEntity): Long
+
+    @Insert
+    suspend fun insert(bindings: List<LocalTrackBindingEntity>): List<Long>
+
+    @Query("SELECT referenceKey, trackIdentityId, id FROM local_track_bindings WHERE referenceKey IN (:keys)")
+    suspend fun getIdsForReferenceKeys(keys: List<String>): List<LocalTrackBindingIds>
+
+    @Query("SELECT referenceKey, trackIdentityId, id FROM local_track_bindings WHERE id IN (:bindingIds)")
+    suspend fun getIdsForBindings(bindingIds: List<Long>): List<LocalTrackBindingIds>
 
     @Update
     suspend fun update(binding: LocalTrackBindingEntity)

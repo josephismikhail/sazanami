@@ -485,16 +485,19 @@ class PlaybackQueueRepository(
     private suspend fun validateTrackReferences(entries: List<PlaybackQueueEntryDraft>) {
         if (entries.isEmpty()) return
         val identityIds = entries.mapTo(linkedSetOf()) { it.trackIdentityId }
-        val existingIdentityIds = database.listeningTrackIdentityDao()
-            .getExistingIds(identityIds.toList())
-            .toSet()
-        require(existingIdentityIds == identityIds) {
-            "Every queue entry must reference an existing durable track identity"
+        for (ids in identityIds.chunked(500)) {
+            require(database.listeningTrackIdentityDao().getExistingIds(ids).size == ids.size) {
+                "Every queue entry must reference an existing durable track identity"
+            }
+        }
+        val bindingIds = entries.mapNotNullTo(hashSetOf()) { it.localTrackBindingId }
+        val owners = HashMap<Long, Long>(bindingIds.size)
+        for (ids in bindingIds.chunked(500)) {
+            database.localTrackBindingDao().getIdsForBindings(ids).forEach { owners[it.id] = it.trackIdentityId }
         }
         entries.forEach { entry ->
             val bindingId = entry.localTrackBindingId ?: return@forEach
-            val binding = database.localTrackBindingDao().getById(bindingId)
-            require(binding?.trackIdentityId == entry.trackIdentityId) {
+            require(owners[bindingId] == entry.trackIdentityId) {
                 "Local binding $bindingId does not belong to track identity ${entry.trackIdentityId}"
             }
         }

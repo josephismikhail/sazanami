@@ -126,46 +126,74 @@ class ListeningNativeTrackResolver(
 
             val safeReference = reference.normalizedForPersistence()
             val now = nowMillis()
-            val identityId = database.listeningTrackIdentityDao().insert(
-                ListeningTrackIdentityEntity(
-                    titleSnapshot = safeReference.title,
-                    artistSnapshot = safeReference.artist,
-                    albumSnapshot = safeReference.album,
-                    albumArtistSnapshot = safeReference.albumArtist.takeIf { it.isNotBlank() },
-                    durationMsSnapshot = safeReference.duration.takeIf { it > 0L },
-                    normalizedTitle = safeReference.title.identityNormalized(),
-                    normalizedArtist = safeReference.artist.identityNormalized(),
-                    normalizedAlbum = safeReference.album.identityNormalized(),
-                    metadataKey = safeReference.portableKey.takeIf { it.isNotBlank() },
-                    metadataKeyVersion = safeReference.portableKeyVersion,
-                    createdAt = now,
-                    updatedAt = now
-                )
-            )
-            val bindingId = bindingDao.insert(
-                LocalTrackBindingEntity(
-                    trackIdentityId = identityId,
-                    referenceKey = referenceKey,
-                    mediaStoreId = safeReference.mediaStoreId,
-                    volumeName = safeReference.volumeName.takeIf { it.isNotBlank() },
-                    contentUri = safeReference.contentUri.takeIf { it.isNotBlank() },
-                    relativePath = safeReference.relativePath.takeIf { it.isNotBlank() },
-                    displayName = safeReference.displayName.takeIf { it.isNotBlank() },
-                    absolutePath = null,
-                    fileSizeBytes = safeReference.fileSizeBytes.takeIf { it > 0L },
-                    dateModifiedEpochSeconds = safeReference.dateModifiedEpochSeconds.takeIf { it > 0L },
-                    durationMsSnapshot = safeReference.duration.takeIf { it > 0L },
-                    legacyStableKey = safeReference.legacyStableKey.takeIf { it.isNotBlank() },
-                    portableKey = safeReference.portableKey.takeIf { it.isNotBlank() },
-                    portableKeyVersion = safeReference.portableKeyVersion,
-                    firstSeenAt = now,
-                    lastSeenAt = now,
-                    missingSince = null
-                )
-            )
+            val identityId = database.listeningTrackIdentityDao().insert(safeReference.toNewIdentity(now))
+            val bindingId = bindingDao.insert(safeReference.toNewBinding(referenceKey, identityId, now))
             NativeListeningTrack(identityId, bindingId)
         }
     }
+
+    /** Resolve exact references in bounded transactions. Existing bindings retain their snapshots. */
+    internal suspend fun resolveOrCreateAll(references: Map<String, SongReference>): Map<String, NativeListeningTrack> {
+        require(references.keys.none(String::isBlank)) { "Reference key cannot be blank" }
+        val resolved = HashMap<String, NativeListeningTrack>(references.size)
+        val bindingDao = database.localTrackBindingDao()
+        for (keys in references.keys.chunked(500)) {
+            database.withTransaction {
+                for (binding in bindingDao.getIdsForReferenceKeys(keys)) {
+                    resolved[binding.referenceKey] = NativeListeningTrack(binding.trackIdentityId, binding.id)
+                }
+                val missing = keys.filterNot(resolved::containsKey)
+                if (missing.isEmpty()) return@withTransaction
+                val now = nowMillis()
+                val normalized = missing.map { references.getValue(it).normalizedForPersistence() }
+                val identityIds = database.listeningTrackIdentityDao().insert(normalized.map { it.toNewIdentity(now) })
+                val bindingIds = bindingDao.insert(normalized.mapIndexed { i, reference ->
+                    reference.toNewBinding(missing[i], identityIds[i], now)
+                })
+                missing.forEachIndexed { i, key ->
+                    resolved[key] = NativeListeningTrack(identityIds[i], bindingIds[i])
+                }
+            }
+        }
+        return resolved
+    }
+
+    private fun SongReference.toNewIdentity(now: Long) =
+        ListeningTrackIdentityEntity(
+            titleSnapshot = title,
+            artistSnapshot = artist,
+            albumSnapshot = album,
+            albumArtistSnapshot = albumArtist.takeIf { it.isNotBlank() },
+            durationMsSnapshot = duration.takeIf { it > 0L },
+            normalizedTitle = title.identityNormalized(),
+            normalizedArtist = artist.identityNormalized(),
+            normalizedAlbum = album.identityNormalized(),
+            metadataKey = portableKey.takeIf { it.isNotBlank() },
+            metadataKeyVersion = portableKeyVersion,
+            createdAt = now,
+            updatedAt = now
+        )
+
+    private fun SongReference.toNewBinding(referenceKey: String, identityId: Long, now: Long) =
+        LocalTrackBindingEntity(
+            trackIdentityId = identityId,
+            referenceKey = referenceKey,
+            mediaStoreId = mediaStoreId,
+            volumeName = volumeName.takeIf { it.isNotBlank() },
+            contentUri = contentUri.takeIf { it.isNotBlank() },
+            relativePath = relativePath.takeIf { it.isNotBlank() },
+            displayName = displayName.takeIf { it.isNotBlank() },
+            absolutePath = null,
+            fileSizeBytes = fileSizeBytes.takeIf { it > 0L },
+            dateModifiedEpochSeconds = dateModifiedEpochSeconds.takeIf { it > 0L },
+            durationMsSnapshot = duration.takeIf { it > 0L },
+            legacyStableKey = legacyStableKey.takeIf { it.isNotBlank() },
+            portableKey = portableKey.takeIf { it.isNotBlank() },
+            portableKeyVersion = portableKeyVersion,
+            firstSeenAt = now,
+            lastSeenAt = now,
+            missingSince = null
+        )
 }
 
 class LegacyListeningBaselineRepository(
