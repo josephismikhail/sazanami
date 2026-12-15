@@ -1,8 +1,8 @@
 <p align="center">
-  <img src="docs/assets/readme/branding/app-icon.png" width="120" alt="Sazanami app icon">
+  <img src="docs/assets/readme/branding/app-icon.png" width="120" alt="Sazanami+ app icon">
 </p>
 
-<h1 align="center">Sazanami</h1>
+<h1 align="center">Sazanami+</h1>
 
 <p align="center">
   <strong>English</strong> | <a href="README.es.md">Español</a>
@@ -19,24 +19,24 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/josephismikhail/sazanami/releases/tag/v1.4.0-pixel-test.2"><strong>Download Sazanami Test for arm64 Android</strong></a>
+  <a href="https://github.com/josephismikhail/sazanami/releases/download/v1.4.0-pixel.3/Sazanami-Plus-1.4.0-pixel.3-arm64-v8a.apk"><strong>Download Sazanami+ for arm64 Android</strong></a>
   ·
   <a href="https://github.com/rsgarrido/sazanami/releases">Original Sazanami releases</a>
 </p>
 
-This fork of Sazanami 1.4.0 speeds up library indexing and saving or restoring large playback queues. **Sazanami Test** installs alongside the original player and reads the same audio files. Each app keeps its own playlists and listening history. To build the test APK from source, run `./gradlew :app:assemblePixelTest`.
+**Sazanami+** is a fork of [Sazanami 1.4.0](https://github.com/rsgarrido/sazanami/releases/tag/v1.4.0). It indexes your library faster and speeds up saving and restoring large queues. You can install it alongside the original player. Both apps read the same audio files and keep separate playlists and listening histories.
 
 ---
 
-## Sazanami
+## Sazanami+
 
-Sazanami is a local Android music player built for people who own and manage their own music files.
+Sazanami+ is a local Android music player built for people who own and manage their own music files.
 
 It combines a modern music library with deeply customizable player interfaces, nostalgic hardware-inspired themes, multiple persistent queues, Smart Playlists, real file-tag editing, listening statistics, local lyrics, audio tools, Android Auto, and home-screen widgets.
 
 Adaptive layouts make better use of supported tablets and larger screens, with two additional player themes for compatible tablets in landscape. Offline lyrics include embedded lyrics, Enhanced LRC, and a built-in editor.
 
-Sazanami is designed around local playback and privacy. Your music library does not require a streaming service or an account, and Sazanami does not track or sell your listening data.
+Sazanami+ is designed around local playback and privacy. Your music library does not require a streaming service or an account, and Sazanami+ does not track or sell your listening data.
 
 ## Highlights
 
@@ -52,11 +52,11 @@ Sazanami is designed around local playback and privacy. Your music library does 
 - **Listening statistics** — Explore listening time, play counts, trends, top tracks, artists, and albums across configurable time ranges.
 - **Offline lyrics and editor** — Read external `.lrc` files or supported embedded lyrics, from plain text to line synchronization and Enhanced LRC karaoke highlighting. Create and refine lyrics with the built-in editor.
 - **Android integration** — Background playback, notification and lock-screen controls, Bluetooth/media buttons, Android Auto, and resizable home-screen widgets.
-- **Backup and restore** — Export and restore supported Sazanami library data, history, ratings, playlists, preferences, and other app state.
+- **Backup and restore** — Export and restore supported Sazanami+ library data, history, ratings, playlists, preferences, and other app state.
 
 ## Player Themes
 
-Sazanami includes six standard expanded-player designs built on the same playback system. Each standard theme has its own mini player, interactions, visual identity, and transition into the full player.
+Sazanami+ includes six standard expanded-player designs built on the same playback system. Each standard theme has its own mini player, interactions, visual identity, and transition into the full player.
 
 Pocket Advance and Pocket Horizon provide two additional player experiences for supported tablet-landscape configurations.
 
@@ -106,7 +106,7 @@ Your custom configuration is saved as **My Player**, so you can return to it aft
 Retro themes also provide their own configurable color schemes.
 
 <p align="center">
-  <img src="docs/assets/readme/animations/player-transition.webp" alt="Sazanami mini player to expanded player transition" width="360">
+  <img src="docs/assets/readme/animations/player-transition.webp" alt="Sazanami+ mini player to expanded player transition" width="360">
 </p>
 
 Player transitions are interactive rather than simple screen changes. Artwork and selected interface elements move between the mini player and expanded player as you drag.
@@ -145,30 +145,30 @@ Lyrics 2.0 brings your own lyrics into the listening experience, entirely offlin
 
 ### Sources and formats
 
-Use external `.lrc` files from your selected lyrics folders or read embedded lyrics from supported audio metadata. Sazanami displays plain-text unsynchronized lyrics, follows line-synchronized lyrics, and highlights individual words or segments when reliable Enhanced LRC timing is available. Embedded synchronization requires LRC-formatted text in a supported lyrics field.
+Use external `.lrc` files from your selected lyrics folders or read embedded lyrics from supported audio metadata. Sazanami+ displays plain-text unsynchronized lyrics, follows line-synchronized lyrics, and highlights individual words or segments when reliable Enhanced LRC timing is available. Embedded synchronization requires LRC-formatted text in a supported lyrics field.
 
 ### Built-in lyrics editor
 
 Create or refine lyrics in **Plain Text**, **Synchronize**, or **Raw LRC** mode. Listen while stamping line timestamps, replay a line, and adjust its timing to improve synchronization.
 
-Import local lyrics documents and export the current content as `.txt` or `.lrc`, depending on its timing. Recover unfinished drafts and include saved lyrics edits in Sazanami backups; drafts are not included in backups.
+Import local lyrics documents and export the current content as `.txt` or `.lrc`, depending on its timing. Recover unfinished drafts and include saved lyrics edits in Sazanami+ backups; drafts are not included in backups.
 
-**Saving keeps your edits locally in Sazanami.** Reading embedded lyrics does not mean edits are written back to audio metadata, and saving does not overwrite original external LRC files. Export is a separate action to a destination you choose; it does not save edits in the app.
+**Saving keeps your edits locally in Sazanami+.** Reading embedded lyrics does not mean edits are written back to audio metadata, and saving does not overwrite original external LRC files. Export is a separate action to a destination you choose; it does not save edits in the app.
 
 <p align="center">
-  <img src="docs/assets/readme/screens/lyrics-editor.webp" width="360" alt="Sazanami lyrics editor in Synchronize mode, showing line timestamps and playback-assisted timing controls">
+  <img src="docs/assets/readme/screens/lyrics-editor.webp" width="360" alt="Sazanami+ lyrics editor in Synchronize mode, showing line timestamps and playback-assisted timing controls">
 </p>
 
-## Explore Sazanami
+## Explore Sazanami+
 
 ### Home and Library
 
 Quickly return to pinned music, recently played tracks, recently added music, and favorites from Home, then browse and manage the full library through Songs, Albums, Artists, Playlists, Folders, and Genres.
 
 <p align="center">
-  <img src="docs/assets/readme/screens/home.webp" width="42%" alt="Sazanami Home screen">
+  <img src="docs/assets/readme/screens/home.webp" width="42%" alt="Sazanami+ Home screen">
   &nbsp;&nbsp;
-  <img src="docs/assets/readme/screens/library-songs.webp" width="42%" alt="Sazanami song library">
+  <img src="docs/assets/readme/screens/library-songs.webp" width="42%" alt="Sazanami+ song library">
 </p>
 
 ### Albums and Playlists
@@ -178,9 +178,9 @@ Album pages combine large artwork, album metadata, technical audio information, 
 Manual playlists support custom ordering and artwork, while Smart Playlists can build dynamic collections from rules based on metadata, ratings, listening history, play counts, dates, and more.
 
 <p align="center">
-  <img src="docs/assets/readme/screens/album-detail.webp" width="42%" alt="Sazanami album detail">
+  <img src="docs/assets/readme/screens/album-detail.webp" width="42%" alt="Sazanami+ album detail">
   &nbsp;&nbsp;
-  <img src="docs/assets/readme/screens/playlists.webp" width="42%" alt="Sazanami playlists">
+  <img src="docs/assets/readme/screens/playlists.webp" width="42%" alt="Sazanami+ playlists">
 </p>
 
 ### Smart Playlists
@@ -188,17 +188,17 @@ Manual playlists support custom ordering and artwork, while Smart Playlists can 
 Build reusable rules, choose how matching songs are sorted, optionally limit the result count, and preview the matches before saving.
 
 <p align="center">
-  <img src="docs/assets/readme/screens/smart-playlist-editor.webp" width="360" alt="Sazanami Smart Playlist editor">
+  <img src="docs/assets/readme/screens/smart-playlist-editor.webp" width="360" alt="Sazanami+ Smart Playlist editor">
 </p>
 
 ### Multiple Queues
 
-Sazanami is not limited to one temporary playback queue.
+Sazanami+ is not limited to one temporary playback queue.
 
 Create and name multiple queues, preview another queue before switching to it, reorder upcoming songs, and return to a queue with its playback state preserved.
 
 <p align="center">
-  <img src="docs/assets/readme/screens/queue-hub.webp" width="360" alt="Sazanami Queue Hub">
+  <img src="docs/assets/readme/screens/queue-hub.webp" width="360" alt="Sazanami+ Queue Hub">
 </p>
 
 ### Listening Statistics
@@ -208,22 +208,22 @@ Track how you listen over Today, 7 days, 30 days, This month, This year, All tim
 See recorded listening time, qualified plays, completion counts, trends, and your top tracks, artists, and albums.
 
 <p align="center">
-  <img src="docs/assets/readme/screens/statistics-overview.webp" width="42%" alt="Sazanami listening statistics overview">
+  <img src="docs/assets/readme/screens/statistics-overview.webp" width="42%" alt="Sazanami+ listening statistics overview">
   &nbsp;&nbsp;
-  <img src="docs/assets/readme/screens/statistics-top-listening.webp" width="42%" alt="Sazanami top listening statistics">
+  <img src="docs/assets/readme/screens/statistics-top-listening.webp" width="42%" alt="Sazanami+ top listening statistics">
 </p>
 
 ### Equalizer
 
-Sazanami includes Graphic and Parametric EQ modes with presets, import/export support, configurable preamp, automatic headroom, response analysis, and an optional sample-peak limiter.
+Sazanami+ includes Graphic and Parametric EQ modes with presets, import/export support, configurable preamp, automatic headroom, response analysis, and an optional sample-peak limiter.
 
 <p align="center">
-  <img src="docs/assets/readme/screens/equalizer.webp" width="360" alt="Sazanami parametric equalizer">
+  <img src="docs/assets/readme/screens/equalizer.webp" width="360" alt="Sazanami+ parametric equalizer">
 </p>
 
 ### Experimental USB Direct Playback
 
-Sazanami offers an optional native USB audio path for compatible USB DACs. It supports stereo FLAC files in **16-bit at 44.1/48 kHz** and **24-bit at 48/96 kHz**. USB Direct uses its own playback queue and supports player controls, seeking, and track navigation.
+Sazanami+ offers an optional native USB audio path for compatible USB DACs. It supports stereo FLAC files in **16-bit at 44.1/48 kHz** and **24-bit at 48/96 kHz**. USB Direct uses its own playback queue and supports player controls, seeking, and track navigation.
 
 To try it, open **Settings → USB Audio**, enable **Experimental USB Direct playback**, acknowledge the warning, and select USB Direct as the audio output. The feature is **off by default**; regular Android audio playback remains available, including with USB DACs.
 
@@ -233,33 +233,33 @@ To try it, open **Settings → USB Audio**, enable **Experimental USB Direct pla
 
 Edit supported metadata such as title, artist, album, album artist, date/year, genre, composer, publisher, BPM, disc information, comments, copyright, and artwork.
 
-Changes are written to supported music files instead of existing only inside Sazanami.
+Changes are written to supported music files instead of existing only inside Sazanami+.
 
 <p align="center">
-  <img src="docs/assets/readme/screens/metadata-editor.webp" width="360" alt="Sazanami metadata editor">
+  <img src="docs/assets/readme/screens/metadata-editor.webp" width="360" alt="Sazanami+ metadata editor">
 </p>
 
 ### Home Screen Widgets
 
-Sazanami provides resizable widgets with Previous, Play/Pause, and Next controls.
+Sazanami+ provides resizable widgets with Previous, Play/Pause, and Next controls.
 
 Widget appearances can follow the current player theme or use Sazanami Default, System/Dynamic, Retro Rack, Pocket Cassette, Classic Wheel, Pocket Flip, or Pocket Disc styling.
 
 <p align="center">
-  <img src="docs/assets/readme/screens/home-screen-widgets.webp" width="360" alt="Sazanami home-screen widgets">
+  <img src="docs/assets/readme/screens/home-screen-widgets.webp" width="360" alt="Sazanami+ home-screen widgets">
 </p>
 
 ## Privacy and Offline Use
 
-Sazanami is built around music stored on your device.
+Sazanami+ is built around music stored on your device.
 
-- No Sazanami account is required.
+- No Sazanami+ account is required.
 - No streaming subscription is required.
 - Your listening history and library data are stored locally.
-- Sazanami does not track your listening for advertising or sell your listening data.
+- Sazanami+ does not track your listening for advertising or sell your listening data.
 - Local artwork, metadata, lyrics, playlists, ratings, queues, and statistics are managed as part of your own library experience.
 
-Sazanami intentionally focuses on local music ownership rather than turning your library into another online service.
+Sazanami+ intentionally focuses on local music ownership rather than turning your library into another online service.
 
 ## Feature Overview
 
@@ -349,7 +349,7 @@ Sazanami intentionally focuses on local music ownership rather than turning your
 - Built-in lyrics editor: Plain Text, Synchronize, and Raw LRC
 - Playback-assisted line timestamp editing
 - Local lyrics import/export and draft recovery
-- Saved lyrics edits stored in Sazanami and included in app backups
+- Saved lyrics edits stored in Sazanami+ and included in app backups
 
 </details>
 
@@ -413,29 +413,29 @@ Sazanami intentionally focuses on local music ownership rather than turning your
 
 ### GitHub Releases
 
-Stable Sazanami APKs are distributed through GitHub Releases.
+The Sazanami+ APK is available for arm64 Android devices.
 
-**[Download Sazanami Test](https://github.com/josephismikhail/sazanami/releases/tag/v1.4.0-pixel-test.2)** · [Original Sazanami stable release](https://github.com/rsgarrido/sazanami/releases/latest)
+**[Download Sazanami+](https://github.com/josephismikhail/sazanami/releases/download/v1.4.0-pixel.3/Sazanami-Plus-1.4.0-pixel.3-arm64-v8a.apk)** · [Original Sazanami stable release](https://github.com/rsgarrido/sazanami/releases/latest)
 
-Sazanami requires **Android 8.0 (API 26) or newer**.
+Sazanami+ requires **Android 8.0 (API 26) or newer**.
 
 To install:
 
-1. Download the latest Sazanami APK from GitHub Releases.
+1. Download the latest Sazanami+ APK from GitHub Releases.
 2. Open the downloaded APK on your Android device.
 3. If Android asks, allow your browser or file manager to install apps from that source.
-4. Install Sazanami.
-5. Open the app and grant access to the music you want Sazanami to use.
+4. Install Sazanami+.
+5. Open the app and grant access to the music you want Sazanami+ to use.
 
 ### Updating
 
-Install a newer Sazanami release APK over the existing installation.
+Open the new Sazanami+ APK and choose **Update** to keep your playlists, settings, and history.
 
 Backups are still recommended before major updates or when moving to another device.
 
 ## Technology
 
-Sazanami is primarily written in **Kotlin** and uses **Jetpack Compose** and **Material 3** for its interface.
+Sazanami+ is primarily written in **Kotlin** and uses **Jetpack Compose** and **Material 3** for its interface.
 
 Core technologies include:
 
@@ -446,29 +446,29 @@ Core technologies include:
 - **MediaStore and Storage Access Framework** — local library and user-selected file/folder access
 - **C++ / Android media APIs** — offline waveform analysis and native USB Direct FLAC playback
 
-Sazanami uses a `MediaLibraryService` so playback and external controls remain independent of the main Compose UI.
+Sazanami+ uses a `MediaLibraryService` so playback and external controls remain independent of the main Compose UI.
 
 ## Building from Source
 
 Clone the repository:
 
 ```bash
-git clone https://github.com/rsgarrido/sazanami.git
+git clone https://github.com/josephismikhail/sazanami.git
 cd sazanami
 ```
 
 Open the project in Android Studio and allow Gradle to synchronize the project.
 
-For a local debug build:
+Build the Sazanami+ APK for arm64 Android with Gradle.
 
 ```bash
-./gradlew assembleDebug
+./gradlew :app:assemblePixelTest
 ```
 
 On Windows:
 
 ```powershell
-.\gradlew.bat assembleDebug
+.\gradlew.bat :app:assemblePixelTest
 ```
 
 ## Documentation
@@ -484,7 +484,7 @@ Bug reports, feature requests, and change suggestions are welcome through GitHub
 
 ## License
 
-Sazanami is licensed under the **GNU General Public License v3.0**.
+Sazanami+ is licensed under the **GNU General Public License v3.0**.
 
 See [`LICENSE`](LICENSE) for the full license text.
 
@@ -492,8 +492,8 @@ Bundled fonts and third-party resources retain their respective licenses. See [T
 
 ## Acknowledgements
 
-Sazanami is built with open-source Android technologies and libraries including Jetpack Compose, AndroidX Media3, Room, Glance, Coil, and Jaudiotagger.
+Sazanami+ is built with open-source Android technologies and libraries including Jetpack Compose, AndroidX Media3, Room, Glance, Coil, and Jaudiotagger.
 
-The default Sazanami typeface is **Space Grotesk**, distributed under the Open Font License.
+The default Sazanami+ typeface is **Space Grotesk**, distributed under the Open Font License.
 
-Some player designs are inspired by the visual language of classic portable music hardware and desktop media players. Sazanami is an independent project and is not affiliated with the manufacturers or developers of those products.
+Some player designs are inspired by the visual language of classic portable music hardware and desktop media players. Sazanami+ is an independent project and is not affiliated with the manufacturers or developers of those products.

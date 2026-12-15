@@ -1,8 +1,8 @@
 <p align="center">
-  <img src="docs/assets/readme/branding/app-icon.png" width="120" alt="Ícono de la aplicación Sazanami">
+  <img src="docs/assets/readme/branding/app-icon.png" width="120" alt="Ícono de la aplicación Sazanami+">
 </p>
 
-<h1 align="center">Sazanami</h1>
+<h1 align="center">Sazanami+</h1>
 
 <p align="center">
   <a href="README.md">English</a> | <strong>Español</strong>
@@ -19,24 +19,24 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/josephismikhail/sazanami/releases/tag/v1.4.0-pixel-test.2"><strong>Descargar Sazanami Test para Android arm64</strong></a>
+  <a href="https://github.com/josephismikhail/sazanami/releases/download/v1.4.0-pixel.3/Sazanami-Plus-1.4.0-pixel.3-arm64-v8a.apk"><strong>Descargar Sazanami+ para Android arm64</strong></a>
   ·
   <a href="https://github.com/rsgarrido/sazanami/releases">Versiones originales de Sazanami</a>
 </p>
 
-Esta variante de Sazanami 1.4.0 agiliza la indexación de la biblioteca y el guardado y la restauración de colas de reproducción grandes. **Sazanami Test** se instala junto al reproductor original y lee los mismos archivos de audio. Cada aplicación guarda sus propias listas de reproducción y su historial. Para compilar el APK de prueba, ejecuta `./gradlew :app:assemblePixelTest`.
+**Sazanami+** se basa en [Sazanami 1.4.0](https://github.com/rsgarrido/sazanami/releases/tag/v1.4.0). Agiliza la indexación de la biblioteca y el guardado y la restauración de colas de reproducción grandes. Puedes instalarlo junto al reproductor original. Ambos leen los mismos archivos de audio y cada uno guarda sus propias listas de reproducción y su historial.
 
 ---
 
-## Sazanami
+## Sazanami+
 
-Sazanami es un reproductor de música local para Android, pensado para quienes poseen y administran sus propios archivos de música.
+Sazanami+ es un reproductor de música local para Android, pensado para quienes poseen y administran sus propios archivos de música.
 
 Combina una biblioteca musical moderna con interfaces de reproducción muy personalizables, temas nostálgicos inspirados en equipos de audio, múltiples colas persistentes, listas inteligentes, edición directa de etiquetas en los archivos, estadísticas de escucha, letras locales, herramientas de audio, Android Auto y widgets para la pantalla de inicio.
 
 Los diseños adaptables aprovechan mejor las tabletas y pantallas grandes compatibles, con dos temas adicionales para tabletas compatibles en horizontal. Las letras sin conexión incluyen letras integradas en los archivos, Enhanced LRC y un editor incorporado.
 
-Sazanami está diseñado en torno a la reproducción local y la privacidad. Tu biblioteca musical no requiere un servicio de streaming ni una cuenta, y Sazanami no rastrea ni vende tus datos de escucha.
+Sazanami+ está diseñado en torno a la reproducción local y la privacidad. Tu biblioteca musical no requiere un servicio de streaming ni una cuenta, y Sazanami+ no rastrea ni vende tus datos de escucha.
 
 ## Características destacadas
 
@@ -52,11 +52,11 @@ Sazanami está diseñado en torno a la reproducción local y la privacidad. Tu b
 - **Estadísticas de escucha** — Explora el tiempo de escucha, los conteos de reproducciones, las tendencias y las canciones, artistas y álbumes más escuchados en intervalos de tiempo configurables.
 - **Letras sin conexión y editor** — Lee archivos `.lrc` externos o letras integradas compatibles, desde texto sin sincronizar hasta letras sincronizadas por línea y resaltado de karaoke con Enhanced LRC. Crea y ajusta letras con el editor incorporado.
 - **Integración con Android** — Reproducción en segundo plano, controles en notificaciones y en la pantalla de bloqueo, botones de Bluetooth y multimedia, Android Auto y widgets de tamaño ajustable para la pantalla de inicio.
-- **Copia de seguridad y restauración** — Exporta y restaura los datos compatibles de Sazanami, como la biblioteca, el historial, las calificaciones, las listas de reproducción, las preferencias y otros datos de la aplicación.
+- **Copia de seguridad y restauración** — Exporta y restaura los datos compatibles de Sazanami+, como la biblioteca, el historial, las calificaciones, las listas de reproducción, las preferencias y otros datos de la aplicación.
 
 ## Temas del reproductor
 
-Sazanami incluye seis diseños estándar de reproductor ampliado que comparten el mismo sistema de reproducción. Cada tema estándar tiene su propio minirreproductor, interacciones, identidad visual y transición al reproductor completo.
+Sazanami+ incluye seis diseños estándar de reproductor ampliado que comparten el mismo sistema de reproducción. Cada tema estándar tiene su propio minirreproductor, interacciones, identidad visual y transición al reproductor completo.
 
 Pocket Advance y Pocket Horizon ofrecen dos experiencias de reproducción adicionales para tabletas compatibles en horizontal.
 
@@ -64,7 +64,7 @@ Pocket Advance y Pocket Horizon ofrecen dos experiencias de reproducción adicio
   <tr>
     <td align="center" valign="top">
       <strong>Sazanami Default</strong><br><br>
-      <img src="docs/assets/readme/themes/default.webp" height="480" alt="Tema predeterminado de Sazanami"><br><br>
+      <img src="docs/assets/readme/themes/default.webp" height="480" alt="Tema predeterminado de Sazanami+"><br><br>
       Muy personalizable
     </td>
     <td align="center" valign="top">
@@ -106,7 +106,7 @@ Tu configuración personalizada se guarda como **Mi reproductor**, para que pued
 Los temas retro también ofrecen sus propias combinaciones de colores configurables.
 
 <p align="center">
-  <img src="docs/assets/readme/animations/player-transition.webp" alt="Transición del minirreproductor al reproductor ampliado de Sazanami" width="360">
+  <img src="docs/assets/readme/animations/player-transition.webp" alt="Transición del minirreproductor al reproductor ampliado de Sazanami+" width="360">
 </p>
 
 Las transiciones del reproductor son interactivas, más allá de un simple cambio de pantalla. Al arrastrar, la portada y algunos elementos de la interfaz se desplazan entre el minirreproductor y el reproductor ampliado.
@@ -145,30 +145,30 @@ Letras 2.0 integra tus propias letras en la experiencia de escucha, completament
 
 ### Fuentes y formatos
 
-Usa archivos `.lrc` externos de las carpetas de letras que elijas o lee letras integradas en los metadatos de audio compatibles. Sazanami muestra letras de texto sin sincronizar, sigue las letras sincronizadas por línea y resalta palabras o segmentos cuando hay tiempos fiables de Enhanced LRC. La sincronización de letras integradas requiere texto en formato LRC en un campo de letras compatible.
+Usa archivos `.lrc` externos de las carpetas de letras que elijas o lee letras integradas en los metadatos de audio compatibles. Sazanami+ muestra letras de texto sin sincronizar, sigue las letras sincronizadas por línea y resalta palabras o segmentos cuando hay tiempos fiables de Enhanced LRC. La sincronización de letras integradas requiere texto en formato LRC en un campo de letras compatible.
 
 ### Editor de letras incorporado
 
 Crea o ajusta letras en los modos **Texto sin sincronizar**, **Sincronizar** o **LRC sin formato**. Escucha la canción mientras marcas los tiempos de cada línea, vuelve a reproducir una línea y ajusta sus tiempos para mejorar la sincronización.
 
-Importa documentos locales de letras y exporta el contenido actual como `.txt` o `.lrc`, según tenga tiempos de sincronización. Recupera borradores pendientes e incluye las ediciones de letras guardadas en las copias de seguridad de Sazanami; los borradores no se incluyen en las copias de seguridad.
+Importa documentos locales de letras y exporta el contenido actual como `.txt` o `.lrc`, según tenga tiempos de sincronización. Recupera borradores pendientes e incluye las ediciones de letras guardadas en las copias de seguridad de Sazanami+; los borradores no se incluyen en las copias de seguridad.
 
-**Al guardar, tus ediciones se almacenan localmente en Sazanami.** Leer letras integradas no significa que las ediciones se escriban en los metadatos de audio, y guardar no sobrescribe los archivos LRC externos originales. Exportar es una acción independiente hacia un destino que tú eliges; no guarda las ediciones en la aplicación.
+**Al guardar, tus ediciones se almacenan localmente en Sazanami+.** Leer letras integradas no significa que las ediciones se escriban en los metadatos de audio, y guardar no sobrescribe los archivos LRC externos originales. Exportar es una acción independiente hacia un destino que tú eliges; no guarda las ediciones en la aplicación.
 
 <p align="center">
-  <img src="docs/assets/readme/screens/lyrics-editor.webp" width="360" alt="Editor de letras de Sazanami en modo Sincronizar, con tiempos por línea y controles para ajustar la sincronización durante la reproducción">
+  <img src="docs/assets/readme/screens/lyrics-editor.webp" width="360" alt="Editor de letras de Sazanami+ en modo Sincronizar, con tiempos por línea y controles para ajustar la sincronización durante la reproducción">
 </p>
 
-## Explora Sazanami
+## Explora Sazanami+
 
 ### Inicio y Biblioteca
 
 Vuelve rápidamente a tu música fijada, las canciones reproducidas recientemente, la música agregada recientemente y tus favoritos desde Inicio. Luego explora y administra toda la biblioteca mediante Canciones, Álbumes, Artistas, Listas de reproducción, Carpetas y Géneros.
 
 <p align="center">
-  <img src="docs/assets/readme/screens/home-es.webp" width="42%" alt="Pantalla de Inicio de Sazanami">
+  <img src="docs/assets/readme/screens/home-es.webp" width="42%" alt="Pantalla de Inicio de Sazanami+">
   &nbsp;&nbsp;
-  <img src="docs/assets/readme/screens/library-songs-es.webp" width="42%" alt="Biblioteca de canciones de Sazanami">
+  <img src="docs/assets/readme/screens/library-songs-es.webp" width="42%" alt="Biblioteca de canciones de Sazanami+">
 </p>
 
 ### Álbumes y listas de reproducción
@@ -178,9 +178,9 @@ Las páginas de álbumes combinan una portada grande, metadatos del álbum, info
 Las listas de reproducción manuales permiten personalizar el orden y la portada, mientras que las listas inteligentes pueden crear colecciones dinámicas a partir de reglas basadas en metadatos, calificaciones, historial de escucha, conteos de reproducciones, fechas y más.
 
 <p align="center">
-  <img src="docs/assets/readme/screens/album-detail-es.webp" width="42%" alt="Detalle de un álbum en Sazanami">
+  <img src="docs/assets/readme/screens/album-detail-es.webp" width="42%" alt="Detalle de un álbum en Sazanami+">
   &nbsp;&nbsp;
-  <img src="docs/assets/readme/screens/playlists-es.webp" width="42%" alt="Listas de reproducción de Sazanami">
+  <img src="docs/assets/readme/screens/playlists-es.webp" width="42%" alt="Listas de reproducción de Sazanami+">
 </p>
 
 ### Listas inteligentes
@@ -188,17 +188,17 @@ Las listas de reproducción manuales permiten personalizar el orden y la portada
 Crea reglas reutilizables, elige cómo ordenar las canciones que coinciden, limita opcionalmente la cantidad de resultados y consulta las coincidencias antes de guardar.
 
 <p align="center">
-  <img src="docs/assets/readme/screens/smart-playlist-editor.webp" width="360" alt="Editor de listas inteligentes de Sazanami">
+  <img src="docs/assets/readme/screens/smart-playlist-editor.webp" width="360" alt="Editor de listas inteligentes de Sazanami+">
 </p>
 
 ### Múltiples colas
 
-Sazanami no se limita a una sola cola de reproducción temporal.
+Sazanami+ no se limita a una sola cola de reproducción temporal.
 
 Crea y nombra múltiples colas, consulta otra cola antes de cambiar a ella, reordena las próximas canciones y vuelve a una cola con su estado de reproducción conservado.
 
 <p align="center">
-  <img src="docs/assets/readme/screens/queue-hub.webp" width="360" alt="Centro de colas de Sazanami">
+  <img src="docs/assets/readme/screens/queue-hub.webp" width="360" alt="Centro de colas de Sazanami+">
 </p>
 
 ### Estadísticas de escucha
@@ -208,22 +208,22 @@ Consulta tus hábitos de escucha en los intervalos Hoy, 7 días, 30 días, Este 
 Revisa el tiempo de escucha registrado, las reproducciones válidas, los conteos de reproducciones completas, las tendencias y tus canciones, artistas y álbumes más escuchados.
 
 <p align="center">
-  <img src="docs/assets/readme/screens/statistics-overview.webp" width="42%" alt="Resumen de estadísticas de escucha de Sazanami">
+  <img src="docs/assets/readme/screens/statistics-overview.webp" width="42%" alt="Resumen de estadísticas de escucha de Sazanami+">
   &nbsp;&nbsp;
-  <img src="docs/assets/readme/screens/statistics-top-listening.webp" width="42%" alt="Estadísticas de lo más escuchado en Sazanami">
+  <img src="docs/assets/readme/screens/statistics-top-listening.webp" width="42%" alt="Estadísticas de lo más escuchado en Sazanami+">
 </p>
 
 ### Ecualizador
 
-Sazanami incluye modos de ecualización gráfica y paramétrica con preajustes, importación y exportación, preamplificación configurable, margen automático, análisis de respuesta y un limitador de picos de muestra opcional.
+Sazanami+ incluye modos de ecualización gráfica y paramétrica con preajustes, importación y exportación, preamplificación configurable, margen automático, análisis de respuesta y un limitador de picos de muestra opcional.
 
 <p align="center">
-  <img src="docs/assets/readme/screens/equalizer.webp" width="360" alt="Ecualizador paramétrico de Sazanami">
+  <img src="docs/assets/readme/screens/equalizer.webp" width="360" alt="Ecualizador paramétrico de Sazanami+">
 </p>
 
 ### Reproducción experimental USB Direct
 
-Sazanami ofrece una ruta de audio USB nativa opcional para DAC USB compatibles. Admite archivos FLAC estéreo de **16 bits a 44,1/48 kHz** y **24 bits a 48/96 kHz**. USB Direct mantiene una cola de reproducción independiente y permite usar los controles del reproductor, buscar dentro de una canción y cambiar de pista.
+Sazanami+ ofrece una ruta de audio USB nativa opcional para DAC USB compatibles. Admite archivos FLAC estéreo de **16 bits a 44,1/48 kHz** y **24 bits a 48/96 kHz**. USB Direct mantiene una cola de reproducción independiente y permite usar los controles del reproductor, buscar dentro de una canción y cambiar de pista.
 
 Para probarla, abre **Ajustes → USB Audio**, activa **USB Direct experimental**, acepta la advertencia y selecciona USB Direct como salida de audio. La función está **desactivada de forma predeterminada**; la reproducción estándar de Android sigue disponible, incluso con DAC USB.
 
@@ -233,33 +233,33 @@ Para probarla, abre **Ajustes → USB Audio**, activa **USB Direct experimental*
 
 Edita metadatos compatibles como el título, el artista, el álbum, el artista del álbum, la fecha o el año, el género, el compositor, el editor, los BPM, la información del disco, los comentarios, los derechos de autor y la portada.
 
-Los cambios se escriben en los archivos de música compatibles, en lugar de existir solo dentro de Sazanami.
+Los cambios se escriben en los archivos de música compatibles, en lugar de existir solo dentro de Sazanami+.
 
 <p align="center">
-  <img src="docs/assets/readme/screens/metadata-editor.webp" width="360" alt="Editor de metadatos de Sazanami">
+  <img src="docs/assets/readme/screens/metadata-editor.webp" width="360" alt="Editor de metadatos de Sazanami+">
 </p>
 
 ### Widgets para la pantalla de inicio
 
-Sazanami ofrece widgets de tamaño ajustable con controles de Anterior, Reproducir/Pausar y Siguiente.
+Sazanami+ ofrece widgets de tamaño ajustable con controles de Anterior, Reproducir/Pausar y Siguiente.
 
 La apariencia de los widgets puede seguir el tema actual del reproductor o usar los estilos Predeterminado de Sazanami, Sistema/Dinámico, Retro Rack, Pocket Cassette, Classic Wheel, Pocket Flip o Pocket Disc.
 
 <p align="center">
-  <img src="docs/assets/readme/screens/home-screen-widgets.webp" width="360" alt="Widgets de Sazanami para la pantalla de inicio">
+  <img src="docs/assets/readme/screens/home-screen-widgets.webp" width="360" alt="Widgets de Sazanami+ para la pantalla de inicio">
 </p>
 
 ## Privacidad y uso sin conexión
 
-Sazanami está diseñado en torno a la música almacenada en tu dispositivo.
+Sazanami+ está diseñado en torno a la música almacenada en tu dispositivo.
 
-- No necesitas una cuenta de Sazanami.
+- No necesitas una cuenta de Sazanami+.
 - No necesitas una suscripción a un servicio de streaming.
 - Tu historial de escucha y los datos de tu biblioteca se almacenan localmente.
-- Sazanami no rastrea tu actividad de escucha con fines publicitarios ni vende tus datos de escucha.
+- Sazanami+ no rastrea tu actividad de escucha con fines publicitarios ni vende tus datos de escucha.
 - Las portadas, los metadatos, las letras, las listas de reproducción, las calificaciones, las colas y las estadísticas locales forman parte de la gestión de tu propia biblioteca.
 
-Sazanami se centra intencionalmente en la música local que te pertenece, en lugar de convertir tu biblioteca en otro servicio en línea.
+Sazanami+ se centra intencionalmente en la música local que te pertenece, en lugar de convertir tu biblioteca en otro servicio en línea.
 
 ## Resumen de funciones
 
@@ -349,7 +349,7 @@ Sazanami se centra intencionalmente en la música local que te pertenece, en lug
 - Editor de letras incorporado: Texto sin sincronizar, Sincronizar y LRC sin formato
 - Edición de tiempos por línea durante la reproducción
 - Importación y exportación local de letras y recuperación de borradores
-- Ediciones de letras guardadas en Sazanami e incluidas en las copias de seguridad de la aplicación
+- Ediciones de letras guardadas en Sazanami+ e incluidas en las copias de seguridad de la aplicación
 
 </details>
 
@@ -413,29 +413,29 @@ Sazanami se centra intencionalmente en la música local que te pertenece, en lug
 
 ### GitHub Releases
 
-Los APK de las versiones estables de Sazanami se distribuyen mediante GitHub Releases.
+El APK de Sazanami+ está disponible para dispositivos Android arm64.
 
-**[Descargar Sazanami Test](https://github.com/josephismikhail/sazanami/releases/tag/v1.4.0-pixel-test.2)** · [Versión estable de Sazanami original](https://github.com/rsgarrido/sazanami/releases/latest)
+**[Descargar Sazanami+](https://github.com/josephismikhail/sazanami/releases/download/v1.4.0-pixel.3/Sazanami-Plus-1.4.0-pixel.3-arm64-v8a.apk)** · [Versión estable de Sazanami original](https://github.com/rsgarrido/sazanami/releases/latest)
 
-Sazanami requiere **Android 8.0 (API 26) o posterior**.
+Sazanami+ requiere **Android 8.0 (API 26) o posterior**.
 
 Para instalar:
 
-1. Descarga el APK más reciente de Sazanami desde GitHub Releases.
+1. Descarga el APK más reciente de Sazanami+ desde GitHub Releases.
 2. Abre el APK descargado en tu dispositivo Android.
 3. Si Android lo solicita, permite que tu navegador o administrador de archivos instale aplicaciones desde esa fuente.
-4. Instala Sazanami.
-5. Abre la aplicación y permite el acceso a la música que quieres usar en Sazanami.
+4. Instala Sazanami+.
+5. Abre la aplicación y permite el acceso a la música que quieres usar en Sazanami+.
 
 ### Actualización
 
-Instala el APK de una versión más reciente de Sazanami sobre la instalación existente.
+Abre el nuevo APK de Sazanami+ y elige **Actualizar** para conservar las listas de reproducción, los ajustes y el historial.
 
 Se recomienda hacer copias de seguridad antes de las actualizaciones importantes o al cambiar de dispositivo.
 
 ## Tecnología
 
-Sazanami está escrito principalmente en **Kotlin** y usa **Jetpack Compose** y **Material 3** para su interfaz.
+Sazanami+ está escrito principalmente en **Kotlin** y usa **Jetpack Compose** y **Material 3** para su interfaz.
 
 Sus principales tecnologías incluyen:
 
@@ -446,29 +446,29 @@ Sus principales tecnologías incluyen:
 - **MediaStore y Storage Access Framework** — biblioteca local y acceso a archivos y carpetas seleccionados por el usuario
 - **C++ / API multimedia de Android** — análisis de formas de onda sin conexión y reproducción nativa de archivos FLAC mediante USB Direct
 
-Sazanami usa un `MediaLibraryService` para que la reproducción y los controles externos sean independientes de la interfaz principal de Compose.
+Sazanami+ usa un `MediaLibraryService` para que la reproducción y los controles externos sean independientes de la interfaz principal de Compose.
 
 ## Compilación desde el código fuente
 
 Clona el repositorio:
 
 ```bash
-git clone https://github.com/rsgarrido/sazanami.git
+git clone https://github.com/josephismikhail/sazanami.git
 cd sazanami
 ```
 
 Abre el proyecto en Android Studio y permite que Gradle sincronice el proyecto.
 
-Para una compilación local de depuración:
+Compila el APK de Sazanami+ para Android arm64 con Gradle.
 
 ```bash
-./gradlew assembleDebug
+./gradlew :app:assemblePixelTest
 ```
 
 En Windows:
 
 ```powershell
-.\gradlew.bat assembleDebug
+.\gradlew.bat :app:assemblePixelTest
 ```
 
 ## Documentación
@@ -484,7 +484,7 @@ Puedes reportar problemas, solicitar funciones y sugerir cambios mediante GitHub
 
 ## Licencia
 
-Sazanami se distribuye bajo la **GNU General Public License v3.0**.
+Sazanami+ se distribuye bajo la **GNU General Public License v3.0**.
 
 Consulta [`LICENSE`](LICENSE) para ver el texto completo de la licencia.
 
@@ -492,8 +492,8 @@ Las fuentes incluidas y los recursos de terceros conservan sus respectivas licen
 
 ## Agradecimientos
 
-Sazanami está desarrollado con tecnologías y bibliotecas de código abierto para Android, entre ellas Jetpack Compose, AndroidX Media3, Room, Glance, Coil y Jaudiotagger.
+Sazanami+ está desarrollado con tecnologías y bibliotecas de código abierto para Android, entre ellas Jetpack Compose, AndroidX Media3, Room, Glance, Coil y Jaudiotagger.
 
-La fuente predeterminada de Sazanami es **Space Grotesk**, distribuida bajo la Open Font License.
+La fuente predeterminada de Sazanami+ es **Space Grotesk**, distribuida bajo la Open Font License.
 
-Algunos diseños del reproductor se inspiran en el lenguaje visual de reproductores de música portátiles clásicos y reproductores multimedia de escritorio. Sazanami es un proyecto independiente y no está afiliado a los fabricantes ni a los desarrolladores de esos productos.
+Algunos diseños del reproductor se inspiran en el lenguaje visual de reproductores de música portátiles clásicos y reproductores multimedia de escritorio. Sazanami+ es un proyecto independiente y no está afiliado a los fabricantes ni a los desarrolladores de esos productos.

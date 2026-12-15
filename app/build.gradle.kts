@@ -38,7 +38,7 @@ android {
         create("pixelTest") {
             initWith(getByName("release"))
             applicationIdSuffix = ".pixeltest"
-            versionNameSuffix = "-pixel-test.2"
+            versionNameSuffix = "-pixel.3"
             ndk { abiFilters += "arm64-v8a" }
             signingConfig = signingConfigs.getByName("debug")
             matchingFallbacks += listOf("release")
